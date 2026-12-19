@@ -4,7 +4,8 @@
   "description": "Convert LunaTV-config.json to Base58",
   "main": "encode.js",
   "scripts": {
-    "encode": "node encode.js"
+    "encode": "node encode.js",
+    "test": "node --test tests/web-editor-tree.test.mjs"
   },
   "dependencies": {
     "bs58": "^5.0.0"

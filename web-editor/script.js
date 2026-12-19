@@ -931,6 +931,17 @@ function updateTreeView() {
     }
 }
 
+// 转义 HTML 特殊字符，防止 JSON 键值注入树视图
+function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    })[char]);
+}
+
 // 🌳 创建可交互的树形视图
 function createTreeView(data, key = '', level = 0) {
     const container = document.createElement('div');
@@ -943,7 +954,7 @@ function createTreeView(data, key = '', level = 0) {
         header.className = 'tree-header array-header';
         header.innerHTML = `
             <span class="tree-toggle">▼</span>
-            <span class="tree-key">${key}</span>
+            <span class="tree-key">${escapeHtml(key)}</span>
             <span class="tree-type">[Array(${data.length})]</span>
         `;
         
@@ -966,7 +977,7 @@ function createTreeView(data, key = '', level = 0) {
         header.className = 'tree-header object-header';
         header.innerHTML = `
             <span class="tree-toggle">▼</span>
-            <span class="tree-key">${key}</span>
+            <span class="tree-key">${escapeHtml(key)}</span>
             <span class="tree-type">{Object(${keys.length})}</span>
         `;
         
@@ -1003,8 +1014,8 @@ function createTreeView(data, key = '', level = 0) {
         }
         
         leaf.innerHTML = `
-            <span class="tree-key">${key}:</span>
-            <span class="${valueClass}">${displayValue}</span>
+            <span class="tree-key">${escapeHtml(key)}:</span>
+            <span class="${valueClass}">${escapeHtml(displayValue)}</span>
         `;
         
         container.appendChild(leaf);
